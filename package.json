@@ -1,0 +1,9 @@
+{
+  "name": "muto-resource-usage",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Genel FiveM sunucu listesinden muto_ kaynaklarinin kac sunucuda kullanildigini sayar",
+  "dependencies": {
+    "protobufjs": "^7.4.0"
+  }
+}
