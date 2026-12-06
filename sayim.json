@@ -1,7 +1,23 @@
 {
-  "guncellendi": "2026-12-06T16:56:13.731Z",
-  "toplam_sunucu": 32569,
-  "cozulemeyen_cerceve": 0,
-  "sure_ms": 1337,
-  "sayimlar": {}
+  "guncellendi": "2026-12-06T19:03:20.634Z",
+  "toplam_sunucu": 8121,
+  "taranmis_sunucu": 1329,
+  "bu_calismada_taranan": 1329,
+  "sayimlar": {
+    "muto_tendril": 2,
+    "snowy_drops": 2,
+    "muto_bone_warden": 1,
+    "muto_cobalt_fiend": 1,
+    "muto_cortex_husk": 1,
+    "muto_maw_stalker": 1,
+    "muto_thorn_crow": 1,
+    "muto_kar": 1,
+    "muto_kar_ses": 1,
+    "snowy_emergency": 1,
+    "muto-yay": 1,
+    "muto_fungus": 1,
+    "muto_ky_verici": 1,
+    "muto_kabus": 1,
+    "muto_infection": 1
+  }
 }
