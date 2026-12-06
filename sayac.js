@@ -1,88 +1,81 @@
-// FiveM genel sunucu listesini (resmi streamRedir uc noktasi) okur, "muto_" ile baslayan
-// her kaynak adi icin KAC SUNUCUDA gectigini sayar. Hangi sunucu oldugu (hostname/endpoint/IP)
-// hic tutulmaz, hic yazdirilmaz - yalniz isim basina toplam sayi uretilir.
+// FiveM genel sunucu listesinden bizim kaynaklarimizin KAC SUNUCUDA calistigini sayar.
+// Liste akisi (streamRedir) kaynaklari bos gonderir; kaynaklar yalniz tekil sunucu uc noktasinda var.
+// O uc nokta ~0,5 istek/sn sinirli: her calisma bir sure butcesiyle tarar, kaldigi yerden devam eder.
+// Sunucu kimligi (hostname/endpoint/IP) yazilmaz; onbellekte yalniz endpoint'in tuzlu hash'i durur.
 "use strict";
 const fs = require("fs");
+const crypto = require("crypto");
 const { master } = require("./master.js");
 
-const URL = "https://frontend.cfx-services.net/api/servers/streamRedir/";
-const ON_EK = "muto_"; // yalniz bizim kaynak adlarimiz sayilir
+const LISTE = "https://frontend.cfx-services.net/api/servers/streamRedir/";
+const TEKIL = "https://frontend.cfx-services.net/api/servers/single/";
+const BIZIM = /^(muto[_-]|snowy_)/;
+const BUTCE_MS = (parseFloat(process.env.SURE_DK) || 45) * 60000;
+const ARALIK_MS = 1800;
+const ONBELLEK = "onbellek.json";
+const UA = { "User-Agent": "muto-systems-resource-sayac/2.0 (+https://github.com/B7Kompirine/muto-resource-usage)" };
 
-// Kaynak: citizenfx/fivem ext/cfx-ui frameReader.ts - protokol degistirilmeden kullanildi
-// (4 bayt kucuk-endian uzunluk + o kadar bayt protobuf cercevesi, art arda)
-class CerceveOkuyucu {
-  constructor(stream, cerceveGeldi, bitti) {
-    this.reader = stream.getReader();
-    this.cerceveGeldi = cerceveGeldi;
-    this.bitti = bitti;
-    this.kalan = null;
-    this.uzunluk = -1;
-    this.konum = 0;
+const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
+const hashle = (ep) => crypto.createHash("sha256").update("muto:" + ep).digest("hex").slice(0, 16);
+
+async function oyuncuSunucular() {
+  const yanit = await fetch(LISTE, { headers: UA });
+  if (!yanit.ok) throw new Error("liste HTTP " + yanit.status);
+  const b = new Uint8Array(await yanit.arrayBuffer());
+  const liste = [];
+  for (let i = 0; i + 4 <= b.length;) {
+    const L = b[i] | (b[i + 1] << 8) | (b[i + 2] << 16) | (b[i + 3] << 24);
+    const s = master.Server.decode(b.subarray(i + 4, i + 4 + L));
+    i += 4 + L;
+    if (s.EndPoint && (s.Data || {}).clients > 0) liste.push(s.EndPoint);
   }
-  oku() { this._oku(); }
-  async _oku() {
-    const { done, value } = await this.reader.read();
-    if (done || !value) return this.bitti();
-    let dizi = value;
-    while (dizi.length > 0) {
-      const basla = 4;
-      if (this.kalan) {
-        const yeni = new Uint8Array(dizi.length + this.kalan.length);
-        yeni.set(this.kalan);
-        yeni.set(dizi, this.kalan.length);
-        this.kalan = null;
-        dizi = yeni;
-      }
-      if (this.uzunluk < 0) {
-        if (dizi.length < 4) { this.kalan = dizi; this._oku(); return; }
-        this.uzunluk = dizi[0] | (dizi[1] << 8) | (dizi[2] << 16) | (dizi[3] << 24);
-        if (this.uzunluk > 65535) throw new Error("Cok buyuk bir cerceve geldi (protokol uyumsuzlugu).");
-      }
-      const son = 4 + this.uzunluk - this.konum;
-      if (dizi.length < son) { this.kalan = dizi; this._oku(); return; }
-      const cerceve = dilimle(dizi, basla, son);
-      this.konum += (son - basla);
-      if (this.konum === this.uzunluk) { this.uzunluk = -1; this.konum = 0; }
-      this.cerceveGeldi(cerceve);
-      if (dizi.length > son) { dizi = dilimle(dizi, son); } else { this._oku(); return; }
-    }
-  }
+  return liste;
 }
-function dilimle(d, basla, son) { return new Uint8Array(d.buffer, d.byteOffset + basla, son && son - basla); }
+
+async function kaynaklar(ep) {
+  for (let d = 0; d < 5; d++) {
+    const x = await fetch(TEKIL + ep, { headers: UA });
+    if (x.status === 429) { await bekle(5000 * (d + 1)); continue; }
+    if (!x.ok) return null;
+    const j = await x.json();
+    return ((j.Data || {}).resources || []).map((a) => String(a).toLowerCase()).filter((a) => BIZIM.test(a));
+  }
+  return null;
+}
 
 async function calistir() {
-  const baslangic = Date.now();
-  const yanit = await fetch(URL, { headers: { "User-Agent": "muto-systems-resource-sayac/1.0 (+https://github.com/B7Kompirine)" } });
-  if (!yanit.ok) throw new Error("HTTP " + yanit.status);
+  const bas = Date.now();
+  const onb = fs.existsSync(ONBELLEK) ? JSON.parse(fs.readFileSync(ONBELLEK, "utf8")) : {};
+  const eps = await oyuncuSunucular();
+  const canli = new Map(eps.map((ep) => [hashle(ep), ep]));
 
-  let toplamSunucu = 0, cozulemeyenCerceve = 0;
-  const sayimlar = Object.create(null);
+  // Listeden dusen sunucular sayimdan cikar.
+  for (const h of Object.keys(onb)) if (!canli.has(h)) delete onb[h];
 
-  await new Promise((tamam) => {
-    const okuyucu = new CerceveOkuyucu(yanit.body, (cerceve) => {
-      try {
-        const sunucu = master.Server.decode(cerceve);
-        toplamSunucu++;
-        const kaynaklar = (sunucu.Data && sunucu.Data.resources) || [];
-        for (const ad of kaynaklar) {
-          const adl = ad.toLowerCase();
-          if (adl.startsWith(ON_EK)) sayimlar[adl] = (sayimlar[adl] || 0) + 1;
-        }
-      } catch (e) { cozulemeyenCerceve++; }
-    }, tamam);
-    okuyucu.oku();
-  });
+  // Hic taranmamislar once, sonra en eski taramalar.
+  const sira = [...canli.keys()].sort((a, b) => ((onb[a] || {}).t || 0) - ((onb[b] || {}).t || 0));
+  let taranan = 0;
+  for (const h of sira) {
+    if (Date.now() - bas > BUTCE_MS) break;
+    const k = await kaynaklar(canli.get(h));
+    if (k) { onb[h] = k.length ? { t: Date.now(), k } : { t: Date.now() }; taranan++; }
+    await bekle(ARALIK_MS);
+  }
 
-  const cikti = {
+  const sayimlar = {};
+  for (const h of Object.keys(onb)) for (const a of onb[h].k || []) sayimlar[a] = (sayimlar[a] || 0) + 1;
+  const sirali = Object.fromEntries(Object.entries(sayimlar).sort((a, b) => b[1] - a[1]));
+
+  fs.writeFileSync(ONBELLEK, JSON.stringify(onb) + "\n");
+  fs.writeFileSync("sayim.json", JSON.stringify({
     guncellendi: new Date().toISOString(),
-    toplam_sunucu: toplamSunucu,
-    cozulemeyen_cerceve: cozulemeyenCerceve,
-    sure_ms: Date.now() - baslangic,
-    sayimlar,
-  };
-  fs.writeFileSync("sayim.json", JSON.stringify(cikti, null, 2) + "\n");
-  console.log("toplam sunucu:", toplamSunucu, "| cozulemeyen cerceve:", cozulemeyenCerceve, "| sure(ms):", cikti.sure_ms);
-  console.log("sayimlar:", JSON.stringify(sayimlar));
+    toplam_sunucu: canli.size,
+    taranmis_sunucu: Object.keys(onb).length,
+    bu_calismada_taranan: taranan,
+    sayimlar: sirali,
+  }, null, 2) + "\n");
+  console.log("oyunculu:", canli.size, "| taranmis:", Object.keys(onb).length, "| bu calisma:", taranan);
+  console.log("sayimlar:", JSON.stringify(sirali));
 }
 
 calistir().catch((e) => { console.error("HATA:", e.message || e); process.exit(1); });
