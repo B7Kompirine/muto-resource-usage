@@ -1,23 +1,23 @@
 {
-  "guncellendi": "2026-12-07T12:12:21.381Z",
-  "toplam_sunucu": 4981,
-  "taranmis_sunucu": 2765,
-  "bu_calismada_taranan": 1293,
+  "guncellendi": "2026-12-08T02:38:11.138Z",
+  "toplam_sunucu": 5844,
+  "taranmis_sunucu": 3085,
+  "bu_calismada_taranan": 1311,
   "sayimlar": {
-    "muto_bone_warden": 4,
-    "muto_maw_stalker": 4,
     "muto_tendril": 4,
+    "muto_bone_warden": 3,
     "muto_cobalt_fiend": 3,
     "muto_cortex_husk": 3,
+    "muto_maw_stalker": 3,
     "muto_thorn_crow": 3,
     "muto-yay": 3,
     "snowy_drops": 2,
     "muto_fungus": 2,
     "muto_kabus": 2,
+    "muto_infection": 2,
     "muto_kar": 1,
     "muto_kar_ses": 1,
     "muto_ky_verici": 1,
-    "muto_infection": 1,
     "muto_wound": 1,
     "muto_silentverdict": 1,
     "muto_fosilkus": 1,
@@ -121,10 +121,8 @@
     "muto_ky_zonah": 1,
     "muto_overgrown": 1,
     "snowy_emergency": 1,
-    "snowy_murdermystery": 1,
-    "snowy_gunrack": 1,
-    "snowy_trailermain": 1,
     "snowy_mcp": 1,
-    "snowy_shops": 1
+    "snowy_pharmacy": 1,
+    "snowy_garages": 1
   }
 }
