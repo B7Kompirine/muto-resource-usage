@@ -1,16 +1,16 @@
 {
-  "guncellendi": "2026-12-17T19:06:55.601Z",
-  "toplam_sunucu": 7461,
-  "taranmis_sunucu": 3867,
-  "bu_calismada_taranan": 1167,
+  "guncellendi": "2026-12-17T23:30:51.152Z",
+  "toplam_sunucu": 7044,
+  "taranmis_sunucu": 4193,
+  "bu_calismada_taranan": 1277,
   "sayimlar": {
+    "muto_cobalt_fiend": 8,
+    "muto_cortex_husk": 8,
+    "muto_maw_stalker": 7,
+    "muto_bone_warden": 7,
+    "muto_thorn_crow": 7,
     "muto_tendril": 5,
-    "muto_cobalt_fiend": 5,
-    "muto_cortex_husk": 5,
-    "muto_maw_stalker": 4,
-    "muto_bone_warden": 4,
-    "muto_thorn_crow": 4,
-    "muto-yay": 4,
+    "muto-yay": 5,
     "snowy_drops": 2,
     "muto_fungus": 2,
     "muto_kabus": 2,
@@ -121,13 +121,6 @@
     "muto_ky_zonah": 1,
     "muto_overgrown": 1,
     "muto_silentverdict": 1,
-    "muto_fosilkus": 1,
-    "snowy_fakeplate": 1,
-    "snowy_density": 1,
-    "snowy_nocargens": 1,
-    "snowy_billards": 1,
-    "snowy_elevators": 1,
-    "snowy_tempomat": 1,
-    "snowy_trailermain": 1
+    "muto_fosilkus": 1
   }
 }
