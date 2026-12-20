@@ -1,16 +1,17 @@
 {
-  "guncellendi": "2026-12-20T19:02:00.495Z",
-  "toplam_sunucu": 8041,
-  "taranmis_sunucu": 4184,
-  "bu_calismada_taranan": 1163,
+  "guncellendi": "2026-12-20T23:03:16.003Z",
+  "toplam_sunucu": 7588,
+  "taranmis_sunucu": 4491,
+  "bu_calismada_taranan": 1266,
   "sayimlar": {
     "muto-yay": 6,
     "muto_cobalt_fiend": 5,
+    "muto_cortex_husk": 5,
     "muto_tendril": 4,
     "muto_maw_stalker": 4,
-    "muto_cortex_husk": 4,
-    "muto_bone_warden": 3,
-    "muto_thorn_crow": 3,
+    "muto_bone_warden": 4,
+    "muto_thorn_crow": 4,
+    "muto_atmosfer": 3,
     "snowy_drops": 2,
     "muto_fungus": 2,
     "muto_kabus": 2,
@@ -26,7 +27,6 @@
     "muto_ky_bowl_kuzey": 2,
     "muto_ky_kanal": 2,
     "muto_ky_kn2_olympic": 2,
-    "muto_atmosfer": 2,
     "muto_bataklik": 2,
     "muto_harabe": 2,
     "muto_ky_asma": 2,
@@ -122,7 +122,6 @@
     "muto_umbra": 1,
     "snowy_mcp": 1,
     "snowy_pharmacy": 1,
-    "snowy_trailermain": 1,
     "muto_ky_baraj": 1,
     "muto_ky_gocuk": 1,
     "muto_ky_metro": 1,
@@ -130,6 +129,7 @@
     "muto_ky_r2_kanal": 1,
     "muto_ky_tesis": 1,
     "muto_ky_tunel": 1,
-    "muto_ky_tunel_isik": 1
+    "muto_ky_tunel_isik": 1,
+    "snowy_ground": 1
   }
 }
