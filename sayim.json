@@ -1,21 +1,18 @@
 {
-  "guncellendi": "2026-12-27T09:28:01.844Z",
-  "toplam_sunucu": 4784,
-  "taranmis_sunucu": 3680,
-  "bu_calismada_taranan": 1276,
+  "guncellendi": "2026-12-27T16:48:20.758Z",
+  "toplam_sunucu": 7744,
+  "taranmis_sunucu": 3830,
+  "bu_calismada_taranan": 1253,
   "sayimlar": {
-    "muto_maw_stalker": 7,
-    "muto_bone_warden": 7,
-    "muto_cortex_husk": 7,
-    "muto_cobalt_fiend": 6,
-    "muto_thorn_crow": 6,
+    "muto-yay": 5,
     "muto_tendril": 4,
-    "snowy_drops": 2,
+    "muto_maw_stalker": 4,
+    "muto_cobalt_fiend": 4,
+    "muto_bone_warden": 3,
+    "muto_cortex_husk": 3,
+    "muto_thorn_crow": 3,
     "muto_fungus": 2,
     "muto_kabus": 2,
-    "snowy_mcp": 2,
-    "snowy_pharmacy": 2,
-    "muto-yay": 2,
     "muto_ky_verici": 1,
     "muto_infection": 1,
     "muto_wound": 1,
@@ -24,6 +21,7 @@
     "muto_m2_anomaly": 1,
     "muto_titan": 1,
     "muto_umbra": 1,
+    "snowy_drops": 1,
     "muto_ky_bolingbroke": 1,
     "muto_ky_bowl": 1,
     "muto_ky_morg": 1,
@@ -120,6 +118,6 @@
     "muto_ky_zancudo_kopru": 1,
     "muto_ky_zonah": 1,
     "muto_overgrown": 1,
-    "snowy_haze_baretta_pmx": 1
+    "snowy_mcp": 1
   }
 }
